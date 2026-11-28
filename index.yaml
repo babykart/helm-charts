@@ -53,6 +53,32 @@ entries:
     version: 0.1.0
   gozone:
   - apiVersion: v2
+    appVersion: 1.3.0
+    created: "2026-11-28T21:12:55.007575178Z"
+    description: A Helm chart for gozone
+    digest: 4ecfa60844f03aa7a951840d0d9fa7656659f424aeddf8e4c92e00f3f76ffa8d
+    icon: https://avatars.githubusercontent.com/u/7756566?s=200&v=4
+    keywords:
+    - pdns
+    - admin
+    - api
+    - dns
+    - dnssec
+    - mcp
+    - tsig
+    - golang
+    maintainers:
+    - email: babykart@gmail.com
+      name: babykart
+      url: https://github.com/babykart
+    name: gozone
+    sources:
+    - https://github.com/babykart/gozone.git
+    type: application
+    urls:
+    - https://github.com/babykart/helm-charts/releases/download/gozone-1.3.0/gozone-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
     appVersion: 1.2.2
     created: "2026-11-20T22:41:02.889126422Z"
     description: A Helm chart for gozone
@@ -1529,4 +1555,4 @@ entries:
     urls:
     - https://github.com/babykart/helm-charts/releases/download/vault-unseal-1.0.4/vault-unseal-1.0.4.tgz
     version: 1.0.4
-generated: "2026-11-22T15:54:18.274694093Z"
+generated: "2026-11-28T21:12:55.008192019Z"
