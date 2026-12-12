@@ -99,6 +99,10 @@
             "description": "Image pull secrets",
             "type": "array"
         },
+        "initContainers": {
+            "description": "Additional initContainers on the output Deployment definition.",
+            "type": "array"
+        },
         "nameOverride": {
             "description": "Name override",
             "type": "string"
