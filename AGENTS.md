@@ -1,17 +1,17 @@
 # AGENTS.md
 
-Helm chart repo: one directory per chart under `charts/` (`gozone`, `vault-unseal`). Charts publish to GitHub Pages (via chart-releaser) and `oci://ghcr.io/babykart/helm-charts` on tag push. No test suite; linting is the check.
+Helm chart repo: one directory per chart under `charts/` (`gozone`, `dmarc-report-viewer`, `vault-unseal`). Charts publish to GitHub Pages (via chart-releaser) and `oci://ghcr.io/babykart/helm-charts` on tag push. No test suite; linting is the check.
 
 ## Commands
 
-Recipes live in `justfile` and are per-chart (`<chart>` = `gozone` or `vault-unseal`):
+Recipes live in `justfile` and are per-chart (`<chart>` = any directory under `charts/`):
 
 - `just helm-lint <chart>` — `helm lint --strict`. Run after any template/values change.
 - `just helm-docs <chart>` — regenerate `charts/<chart>/README.md` from `README.md.gotmpl` + `values.yaml`.
 - `just helm-schema <chart>` — regenerate `charts/<chart>/values.schema.json` from `values.yaml` (needs the `helm schema` plugin, e.g. losisin/helm-values-schema-json).
 - `just gen-rel <tag>` — release step, see below.
 
-Tools: `just`, `helm`, `helm-docs`, `git-cliff`. Commits are created with `-s -S` (signoff + GPG/SSH signature), so unsigned commits break the release recipe.
+Tools: `just`, `helm`, `helm-docs`, `git-cliff`. Commits and release tags are signed (`-s -S`, `git tag -s`), so unsigned commits break the release recipe and `gen-rel` needs a GPG/SSH signing key.
 
 ## Generated files — never hand-edit
 
@@ -31,8 +31,8 @@ Tags are `<chart>-<version>` (e.g. `gozone-1.0.0`) and trigger `.github/workflow
 
 ## Conventions and gotchas
 
-- Conventional Commits required: git-cliff groups `CHANGELOG.md` by commit type/scope (scope `helm` is the norm).
-- Both charts are near-identical scaffolds (same helpers/template layout); mirror structural changes across them.
+- Conventional Commits required: git-cliff groups `CHANGELOG.md` by commit type/scope. Observed format: `feat(helm): [helm-charts] <message>` (the `[helm-charts]` prefix appears on feature commits too, not just release bumps).
+- Charts share a scaffold but are not identical. `vault-unseal` deviates: `containers.env`, `extraVolumes`/`extraVolumeMounts`, `deployment.replicaCount`, no probes/dnsConfig. Mirror the concept across charts, but adapt key names to each chart's `values.yaml`.
 - Image tag defaults to `.Chart.appVersion` when `image.tag` is empty, so an app upgrade usually means bumping `appVersion`, not values.
 - YAML indent 2, JSON indent 4 (`.editorconfig`). `.cr-release-packages/` and `.cr-index/` are chart-releaser artifacts, gitignored.
-- Known latent bug in `charts/gozone/templates/deployment.yaml`: the config-secret path uses `include "garnet.fullname"` but that helper does not exist in this chart (copy-paste from another repo). Defaults never render that branch, so lint passes; it only breaks when `config.gozoneConf` or `config.existingSecret` is set. Fix to `gozone.fullname` when touching that file.
+- Regenerating docs/schema can add unrelated drift (helm-docs version footer, `Url` → `URL`). That is normal tool drift; commit it rather than hand-reverting.
