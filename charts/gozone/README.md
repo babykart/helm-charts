@@ -78,6 +78,7 @@ helm delete gozone
 | ingress.hosts[0].paths[0].path | string | `"/"` |  |
 | ingress.hosts[0].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | ingress.tls | list | `[]` |  |
+| initContainers | list | `[]` | Additional initContainers on the output Deployment definition. |
 | livenessProbe | object | `{"httpGet":{"path":"/health/live","port":"http"},"initialDelaySeconds":3,"periodSeconds":30}` | This is to setup the liveness probe. More information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/ |
 | nameOverride | string | `""` | This is to override the chart name. |
 | nodeSelector | object | `{}` | This sets the nodeSelector labels |

@@ -196,6 +196,10 @@
                 }
             }
         },
+        "initContainers": {
+            "description": "Additional initContainers on the output Deployment definition.",
+            "type": "array"
+        },
         "livenessProbe": {
             "description": "This is to setup the liveness probe. More information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
             "type": "object",

@@ -212,6 +212,12 @@ readinessProbe:
 # -- Additional environment variables.
 env: []
 
+# -- Additional initContainers on the output Deployment definition.
+initContainers: []
+  # - name: init
+  #   image: busybox:latest
+  #   command: ["sh", "-c", "echo hello"]
+
 # -- Additional volumes on the output Deployment definition.
 volumes: []
   # - name: foo
