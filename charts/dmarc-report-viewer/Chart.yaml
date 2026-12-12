@@ -2,7 +2,7 @@ apiVersion: v2
 name: dmarc-report-viewer
 description: A Helm chart for dmarc-report-viewer
 type: application
-version: 0.2.0
+version: 0.3.0
 appVersion: "2.7.2"
 icon: https://avatars.githubusercontent.com/u/2565706?v=4
 
