@@ -1578,6 +1578,27 @@ entries:
   vault-unseal:
   - apiVersion: v2
     appVersion: 1.0.3
+    created: "2026-12-12T15:02:53.801734184Z"
+    description: A Helm chart for vault-unseal
+    digest: c690333aa4f0a7f364a68047e4a8f8cc0a667b8ab0e99b232d90a13c20c8b6b8
+    icon: https://github.com/hashicorp/vault/raw/f22d202cde2018f9455dec755118a9b84586e082/Vault_PrimaryLogo_Black.png
+    keywords:
+    - vault
+    - auto-unseal
+    - notify
+    maintainers:
+    - email: babykart@gmail.com
+      name: babykart
+      url: https://github.com/babykart
+    name: vault-unseal
+    sources:
+    - https://github.com/lrstanley/vault-unseal.git
+    type: application
+    urls:
+    - https://github.com/babykart/helm-charts/releases/download/vault-unseal-1.1.0/vault-unseal-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
+    appVersion: 1.0.3
     created: "2026-11-03T00:54:25.871407519Z"
     description: A Helm chart for vault-unseal
     digest: 568950456726e60f4fae11b00a4fdf8bf82bd53f56c8b4dfa7dfe8a3c6a32726
@@ -1660,4 +1681,4 @@ entries:
     urls:
     - https://github.com/babykart/helm-charts/releases/download/vault-unseal-1.0.4/vault-unseal-1.0.4.tgz
     version: 1.0.4
-generated: "2026-12-12T14:58:01.343833279Z"
+generated: "2026-12-12T15:02:53.801887905Z"
