@@ -74,7 +74,7 @@
             "type": "string"
         },
         "env": {
-            "description": "Additional environment variables for the application. All the supported variables can be listed with The most common ones are IMAP_PORT (993), IMAP_STARTTLS, IMAP_FOLDER (INBOX), IMAP_CHECK_INTERVAL (1800), HTTP_SERVER_PORT (8080), HTTPS_AUTO_CERT and DNS_SERVER. If you change HTTP_SERVER_PORT, also update service.port.",
+            "description": "Additional environment variables for the application. All the supported variables can be listed with dmarc-report-viewer --help (see https://github.com/cry-inc/dmarc-report-viewer#configuration). The most common ones are IMAP_PORT (993), IMAP_STARTTLS, IMAP_FOLDER (INBOX), IMAP_CHECK_INTERVAL (1800), HTTP_SERVER_PORT (8080), HTTPS_AUTO_CERT and DNS_SERVER. If you change HTTP_SERVER_PORT, also update service.port.",
             "type": "array"
         },
         "fullnameOverride": {
@@ -211,6 +211,10 @@
                     "type": "array"
                 }
             }
+        },
+        "initContainers": {
+            "description": "Additional initContainers on the output Deployment definition.",
+            "type": "array"
         },
         "livenessProbe": {
             "description": "This is to setup the liveness probe. More information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",

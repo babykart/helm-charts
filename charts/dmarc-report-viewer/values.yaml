@@ -205,6 +205,12 @@ readinessProbe:
   initialDelaySeconds: 3
   periodSeconds: 30
 
+# -- Additional initContainers on the output Deployment definition.
+initContainers: []
+  # - name: init
+  #   image: busybox:latest
+  #   command: ["sh", "-c", "echo hello"]
+
 # -- Additional volumes on the output Deployment definition.
 # Use them to persist the certificate cache (HTTPS_AUTO_CERT_CACHE) or to provide
 # additional TLS root certificates (IMAP_TLS_CA_CERTS).
