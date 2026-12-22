@@ -2,8 +2,8 @@ apiVersion: v2
 name: dmarc-report-viewer
 description: A Helm chart for dmarc-report-viewer
 type: application
-version: 0.3.0
-appVersion: "2.7.2"
+version: 0.3.1
+appVersion: "2.7.3"
 icon: https://avatars.githubusercontent.com/u/2565706?v=4
 
 keywords:
@@ -23,5 +23,4 @@ maintainers:
 
 annotations:
   artifacthub.io/changes: |
-    - kind: added
-      description: add dnsConfig & dnsPolicy
+    - Bump app version to 2.7.3
