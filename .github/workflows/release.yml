@@ -36,12 +36,16 @@ jobs:
         run: |
           echo "${GITHUB_TOKEN}" | helm registry login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin
 
-      - name: Push charts to GHCR
+      - name: Push chart to GHCR
         run: |
-          shopt -s nullglob
-          for pkg in .cr-release-packages/*.tgz; do
-            if [ -z "${pkg:-}" ]; then
-              break
-            fi
-            helm push "${pkg}" "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/helm-charts"
+          pkg=".cr-release-packages/${GITHUB_REF_NAME}.tgz"
+          if [ ! -f "${pkg}" ]; then
+            echo "Package not found: ${pkg}" >&2
+            exit 1
+          fi
+          for i in 1 2 3; do
+            helm push "${pkg}" "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/helm-charts" && exit 0
+            echo "helm push attempt ${i} failed, retrying..." >&2
+            sleep $((i * 5))
           done
+          exit 1
