@@ -3,6 +3,32 @@ entries:
   dmarc-report-viewer:
   - annotations:
       artifacthub.io/changes: |
+        - Bump app version to 2.7.3
+    apiVersion: v2
+    appVersion: 2.7.3
+    created: "2026-12-22T15:25:06.368642367Z"
+    description: A Helm chart for dmarc-report-viewer
+    digest: 720a7c092cb521079bd5d57e80ec8c3104b1b802e9787632e64f2ae67a9ac525
+    icon: https://avatars.githubusercontent.com/u/2565706?v=4
+    keywords:
+    - dmarc
+    - smtp-tls
+    - imap
+    - reports
+    - rust
+    maintainers:
+    - email: babykart@gmail.com
+      name: babykart
+      url: https://github.com/babykart
+    name: dmarc-report-viewer
+    sources:
+    - https://github.com/cry-inc/dmarc-report-viewer
+    type: application
+    urls:
+    - https://github.com/babykart/helm-charts/releases/download/dmarc-report-viewer-0.3.1/dmarc-report-viewer-0.3.1.tgz
+    version: 0.3.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: add dnsConfig & dnsPolicy
     apiVersion: v2
@@ -1707,4 +1733,4 @@ entries:
     urls:
     - https://github.com/babykart/helm-charts/releases/download/vault-unseal-1.0.4/vault-unseal-1.0.4.tgz
     version: 1.0.4
-generated: "2026-12-21T11:59:34.961232293Z"
+generated: "2026-12-22T15:25:06.368743139Z"
